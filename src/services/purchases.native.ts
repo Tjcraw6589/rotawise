@@ -108,13 +108,14 @@ export async function refreshPurchases(): Promise<StoreStatus> {
 function pickProPackage(offerings: import('react-native-purchases').PurchasesOfferings): PurchasesPackage | null {
   const current = offerings.current;
   const candidates = current ? current.availablePackages : Object.values(offerings.all).flatMap((o) => o.availablePackages);
-  return candidates.find((p) => p.product.identifier === PRO_PRODUCT_ID) ?? current?.lifetime ?? candidates[0] ?? null;
+  return candidates.find((p) => p.product.identifier === PRO_PRODUCT_ID) ?? null;
 }
 
 export async function fetchProOffer(): Promise<ProOffer | null> {
   const mod = loadModule();
   if (!mod || status.get() !== 'ready') return null;
   try {
+    cachedPackage = null;
     const offerings = await mod.default.getOfferings();
     const pkg = pickProPackage(offerings);
     cachedPackage = pkg;

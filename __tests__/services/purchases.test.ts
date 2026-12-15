@@ -102,6 +102,16 @@ describe('purchasePro', () => {
     return loaded;
   }
 
+  it('never sells a different product, even if it is the default or an old offer was cached', async () => {
+    const { service, rc } = await ready();
+    await expect(service.fetchProOffer()).resolves.toMatchObject({ productId: PACKAGE.product.identifier });
+    const other = { ...PACKAGE, product: { ...PACKAGE.product, identifier: 'other_product' } };
+    rc.default.getOfferings!.mockResolvedValue({ current: { availablePackages: [other], lifetime: other }, all: {} });
+    await expect(service.fetchProOffer()).resolves.toBeNull();
+    await expect(service.purchasePro()).resolves.toBe('failed');
+    expect(rc.default.purchasePackage).not.toHaveBeenCalled();
+  });
+
   it('is purchased when the Pro entitlement is active', async () => {
     const { service, rc } = await ready();
     rc.default.purchasePackage!.mockResolvedValueOnce({ customerInfo: PRO });
