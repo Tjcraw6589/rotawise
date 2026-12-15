@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { PLATOON_COLORS } from '../src/lib/platoonColors.ts';
-import { PLATOONS, PRESETS, isValidISO, presetInfo, rotationFromPreset, addDays } from '../src/lib/rotation/index.ts';
+import { PLATOONS, PRESETS, summarizeDays, isValidISO, presetInfo, rotationFromPreset, addDays } from '../src/lib/rotation/index.ts';
 import type { Platoon, PresetId, Rotation } from '../src/lib/rotation/index.ts';
 import { YEAR_CALENDAR_CSS, escapeHtml, yearCalendarBlock } from '../src/lib/yearHtml.ts';
 
@@ -79,6 +79,23 @@ table.compare th,table.compare td{border-bottom:1px solid var(--border);padding:
 footer{border-top:1px solid var(--border);margin-top:40px;padding:24px 0;color:var(--muted);font-size:14px}
 footer a{margin-right:16px}
 @media (max-width:600px){.hero h1{font-size:30px}.hero p.lead{font-size:17px}nav a{margin-left:10px}}
+
+#check{scroll-margin-top:18px;padding:clamp(16px,3vw,32px)}
+#check h2{line-height:1.15}
+.fields,#week{display:grid;gap:10px;margin:20px 0}
+.fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fields label{font-weight:700;font-size:14px}
+.fields input,.fields select{display:block;min-width:0;width:100%;min-height:48px;font:inherit;font-size:16px;font-weight:500;padding:8px;margin-top:6px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);color-scheme:light dark}
+#week{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#week div{background:var(--bg);text-align:center;padding:12px 0;border-radius:12px;font-size:14px;color:var(--muted)}
+#week div.duty{background:var(--primary-soft);color:var(--primary)}
+#week div.ends{background:var(--warn-bg);color:var(--warn)}
+#week span,#week b{display:block}
+#week span{font-size:17px;font-weight:700;margin:4px 0}
+#week:empty{display:none}
+#check .note{margin:10px 0;font-size:14px}
+#check a{font-weight:700}
+@media(max-width:680px){.fields{grid-template-columns:minmax(0,1fr)}#week{grid-template-columns:minmax(0,1fr)}#week div{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:4px 0}#week span{font-size:15px}header.top .wrap{padding-block:12px}nav a:first-child{margin-left:0}nav{font-size:14px}.hero{padding:28px 0 22px}.hero .stores>*{width:100%}}
 @media print{header.top,footer,.no-print,.stores,.print{display:none}body{background:#fff;color:#000}.cal{border:none;padding:0;page-break-after:always}}
 ${YEAR_CALENDAR_CSS}
 `;
@@ -130,14 +147,42 @@ function rel(path: string): string {
   return depth === 0 ? './' : '../'.repeat(depth);
 }
 
-function storeButtons(): string {
+// Use the same duty and carryover rules as the iPhone widget. A Kelly day
+// depends on the department, so leave it out of this simple repeating preview.
+function preview(): string {
+  const options = TEMPLATE_PRESETS.filter((id) => id !== 'kelly').map((id) => {
+    const start = '2026-01-01';
+    const rotation = rotationFromPreset(id, start);
+    const cycle = summarizeDays(rotation, 'A', start, rotation.cycle.length).map((day, i) => {
+      if (!day.on) return day.endsToday ? 'Ends' : 'Off';
+      if (id === '48-96') return i === 0 ? 'Starts' : 'On duty';
+      return day.code === 'N' ? 'Night' : day.code === 'D' ? 'Day' : 'Starts';
+    });
+    return `<option value="${id}" data-cycle="${cycle.join(',')}">${escapeHtml(presetInfo(id).name)}</option>`;
+  });
+  return `<section id="check" class="card no-print" hidden>
+<h2>Am I working that day?</h2>
+<p>Pick the first shift in your repeating pattern, then check any week.</p>
+<div class="fields">
+<label>Rotation<select id="pattern">${options.join('')}</select></label>
+<label>First day of cycle<input id="first" type="date" required min="1900-01-01" max="9999-12-24"></label>
+<label>Week starting<input id="target" type="date" required min="1900-01-01" max="9999-12-24"></label>
+</div>
+<div id="week" aria-live="polite" aria-atomic="true"></div>
+<p id="key"></p>
+<p class="note">Your dates stay in this browser. This preview excludes trades, leave and Kelly days. Check your official roster before making plans.</p>
+<a id="printable" href="#rotations">See printable calendars</a>
+</section><script src="static/preview.js"></script>`;
+}
+
+function storeButtons(home = false): string {
   const ios = config.appStoreUrl
     ? `<a class="btn" href="${escapeHtml(config.appStoreUrl)}">Download on the App Store</a>`
-    : '<span class="btn soon" title="Coming soon">App Store: coming soon</span>';
+    : '<span class="btn soon" title="Coming soon">Coming soon to iPhone</span>';
   const android = config.playStoreUrl
     ? `<a class="btn" href="${escapeHtml(config.playStoreUrl)}">Get it on Google Play</a>`
-    : '<span class="btn soon" title="Coming soon">Google Play: coming soon</span>';
-  return `<div class="stores">${ios}${android}</div>`;
+    : '';
+  return `<div class="stores">${ios}${android}<a class="btn secondary" href="${home ? '' : SITE}#check">Try the shift calculator</a></div>`;
 }
 
 function page({ path, title, description, body, noindex, jsonLd = [] }: PageArgs): void {
@@ -176,7 +221,7 @@ ${body}
 </main>
 <footer><div class="wrap">
 <a href="${r}privacy.html">Privacy</a><a href="${r}support.html">Support</a><a href="${r}">Home</a>
-<p>Rotawise is a shift calendar for firefighters, EMS, police and every rotating shift worker. Pay once. Never a subscription. Calendars here are calculated from the pattern shown. Always check your department's official schedule.</p>
+<p>Rotawise is a shift calendar for firefighters, EMS, police and every rotating shift worker. Free calendar. Optional Pro upgrade. Calendars here are calculated from the pattern shown. Always check your department's official schedule.</p>
 </div></footer>
 </body>
 </html>
@@ -211,7 +256,7 @@ function calendarsFor(rotation: Rotation, title: string, footer: string): string
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'static'), { recursive: true });
 writeFileSync(join(out, 'styles.css'), STYLES);
-for (const f of ['icon-192.png', 'icon-512.png', 'favicon.png']) {
+for (const f of ['icon-192.png', 'icon-512.png', 'favicon.png', 'preview.js']) {
   const src = join(here, 'static', f);
   if (existsSync(src)) copyFileSync(src, join(out, 'static', f));
 }
@@ -331,7 +376,7 @@ const departmentCards = departments
 page({
   path: 'index.html',
   title: 'Rotawise: Shift Calendar for Firefighters, EMS and Police',
-  description: 'Shift calendar app for firefighters, EMS and police: 24/48, 48/96, Kelly, Pitman, DuPont and custom rotations, with home screen widgets. Pay once, no renewals.',
+  description: 'Shift calendar app for firefighters, EMS and police: 24/48, 48/96, Kelly, Pitman, DuPont and custom rotations, with home screen widgets. Free with optional Pro.',
   jsonLd: [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rotawise', url: SITE },
     {
@@ -347,20 +392,21 @@ page({
     },
   ],
   body: `<div class="hero">
-<span class="promise">Pay once. Never a subscription.</span>
+<span class="promise">Free calendar. Optional Pro upgrade.</span>
 <h1>Your rotation, on your home screen.</h1>
 <p class="lead">Rotawise is the shift calendar for firefighters, EMS, police and anyone on a rotating schedule. Set up your rotation in under a minute and see at a glance whether you're on or off today. Fully offline. No account.</p>
-${storeButtons()}
+${storeButtons(true)}
 </div>
-<section><h2>Free, and genuinely useful</h2><div class="grid">
+${preview()}
+<section><h2>Included for free</h2><div class="grid">
 <div class="card"><h3>Every common rotation</h3><p>24/48, 48/96, 24/72, Kelly, Pitman, DuPont, 2 2 3, 4 on 4 off, 3 twelves, or build your own pattern.</p></div>
 <div class="card"><h3>A B C and D platoons</h3><p>High contrast colors that work for color blind eyes, always with a letter. Show your platoon or all of them.</p></div>
 <div class="card"><h3>24 hour tours done right</h3><p>A tour is one shift across two dates, not two day shifts.</p></div>
-<div class="card"><h3>Home screen widgets</h3><p>Today: on or off and your next shift. Next 7 days at a glance. They update themselves.</p></div>
+<div class="card"><h3>Home screen widgets</h3><p>See your next shift or the next seven days from your home screen.</p></div>
 <div class="card"><h3>Month and year views</h3><p>Big, readable at a glance, with dark mode.</p></div>
 <div class="card"><h3>Private by design</h3><p>No account, no ads, no analytics, no tracking. Your schedule never leaves your phone.</p></div>
 </div></section>
-<section><h2>Pro: one payment, yours forever</h2>
+<section><h2>What you get with Pro</h2>
 <table class="compare"><tr><th>Pro feature</th><th>What it does</th></tr>
 <tr><td>Trades and swaps</td><td>A ledger of who owes whom. Your calendar updates with every trade.</td></tr>
 <tr><td>Overtime</td><td>Log extra shifts and callbacks with hour totals.</td></tr>
