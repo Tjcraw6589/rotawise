@@ -30,7 +30,7 @@ const config = JSON.parse(readFileSync(join(here, 'config.json'), 'utf8')) as {
 };
 const YEAR = config.year;
 const SITE = config.siteUrl.endsWith('/') ? config.siteUrl : `${config.siteUrl}/`;
-/** App Store ID of "Shift Calendar: Rotawise"; used for Safari's app banner once the app is live (config appStoreUrl set). */
+/** App Store ID of "Shift Calendar: Shift Bellbook"; used for Safari's app banner once the app is live (config appStoreUrl set). */
 const APP_STORE_ID = '6829975398';
 
 type Preset = Exclude<PresetId, 'custom'>;
@@ -203,7 +203,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="${SITE}static/icon-512.png">
-<meta property="og:site_name" content="Rotawise">
+<meta property="og:site_name" content="Shift Bellbook">
 ${noindex ? '' : `<meta property="og:url" content="${escapeHtml(canonical)}">`}
 <meta name="twitter:card" content="summary">
 ${config.appStoreUrl ? `<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}">` : ''}
@@ -213,7 +213,7 @@ ${jsonLd.map(jsonLdTag).join('\n')}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="${r}"><img src="${r}static/icon-192.png" alt="" width="34" height="34">Rotawise</a>
+<a class="brand" href="${r}"><img src="${r}static/icon-192.png" alt="" width="34" height="34">Shift Bellbook</a>
 <nav><a href="${r}#rotations">Rotations</a><a href="${r}#departments">Departments</a><a href="${r}support.html">Support</a></nav>
 </div></header>
 <main class="wrap">
@@ -221,7 +221,7 @@ ${body}
 </main>
 <footer><div class="wrap">
 <a href="${r}privacy.html">Privacy</a><a href="${r}support.html">Support</a><a href="${r}">Home</a>
-<p>Rotawise is a shift calendar for firefighters, EMS, police and every rotating shift worker. Free calendar. Optional Pro upgrade. Calendars here are calculated from the pattern shown. Always check your department's official schedule.</p>
+<p>Shift Bellbook is a shift calendar for firefighters, EMS, police and every rotating shift worker. Fire • EMS • Police Calendars here are calculated from the pattern shown. Always check your department's official schedule.</p>
 </div></footer>
 </body>
 </html>
@@ -255,7 +255,23 @@ function calendarsFor(rotation: Rotation, title: string, footer: string): string
 // ---------- build ----------
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'static'), { recursive: true });
-writeFileSync(join(out, 'styles.css'), STYLES);
+const BELLBOOK = `
+ .watch{display:none}
+@media screen{
+@media(min-width:960px){.hero:has(.watch){position:relative;padding-right:33%}.watch{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);width:29%;max-width:305px}}
+header.top{background:#16283b;border-bottom:5px solid #f37640;padding:8px 0}
+.top .brand,.top nav a{color:#fff4dd}.brand img{width:42px;height:42px}.brand{font-weight:900;letter-spacing:-.6px}
+header.top nav{display:flex;gap:8px 16px;flex-wrap:wrap;padding:6px 0}header.top nav a{margin:0}
+.hero{padding:36px 0 18px}.hero h1{font-weight:850;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+.hero:has(.promise) h1{font-size:clamp(42px,6vw,80px)}
+.promise{border-radius:0;background:none;color:var(--text);padding:2px 0 2px 12px;border-left:6px solid #ef6630;letter-spacing:.08em;font:700 15px/1.6 Consolas,monospace;text-transform:uppercase}
+.hero p.lead{max-width:56ch;font-size:clamp(17px,2vw,20px)}
+.grid{gap:0;border-top:2px solid var(--text)}.grid .card{border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;padding:20px 20px 20px 0}
+.card h3{font-weight:800}.btn,main .card,.banner{border-radius:3px}.card:has(a.cover):hover{background:var(--primary-soft)}
+h2{letter-spacing:-.04em}table.compare th{text-align:left}
+}
+`;
+writeFileSync(join(out, 'styles.css'), STYLES + BELLBOOK);
 for (const f of ['icon-192.png', 'icon-512.png', 'favicon.png', 'preview.js']) {
   const src = join(here, 'static', f);
   if (existsSync(src)) copyFileSync(src, join(out, 'static', f));
@@ -273,13 +289,13 @@ for (const id of TEMPLATE_PRESETS) {
     path: `rotations/${id}/index.html`,
     title: `${name} Shift Calendar ${YEAR} (Printable, ${letters})`,
     description: fitDescription(
-      `Printable ${info.name} shift calendar for ${YEAR}, one for each platoon (${letters}). ${info.tagline}. Free in the Rotawise app, offline, no account.`,
+      `Printable ${info.name} shift calendar for ${YEAR}, one for each platoon (${letters}). ${info.tagline}. Free in the Shift Bellbook app, offline, no account.`,
       `Printable ${info.name} shift calendar for ${YEAR}, one for each platoon (${letters}). ${info.tagline}.`,
       `Printable ${info.name} shift calendar for ${YEAR}, one for each platoon (${letters}).`,
     ),
     jsonLd: [
       breadcrumbs([
-        ['Rotawise', SITE],
+        ['Shift Bellbook', SITE],
         [`${name} Shift Calendar ${YEAR}`, `${SITE}rotations/${id}/`],
       ]),
     ],
@@ -287,9 +303,9 @@ for (const id of TEMPLATE_PRESETS) {
 <div class="hero"><h1>${escapeHtml(name)} Shift Calendar ${YEAR}</h1>
 <p class="lead">${escapeHtml(info.description)} Used by ${escapeHtml(info.usedBy.charAt(0).toLowerCase() + info.usedBy.slice(1))}. About ${info.hoursPerWeekAverage} hours a week on average${rotation.kelly ? `, including a Kelly day off every ${rotation.kelly.everyNthShift}th tour` : ''}.</p>
 ${legend(rotation.platoonCount)}
-<p class="banner">Template: platoon A starts its cycle on January 1, ${YEAR}. Your department's start date is probably different.${escapeHtml(kellyNote)} The Rotawise app lines it up with your real dates in a few taps.</p>
+<p class="banner">Template: platoon A starts its cycle on January 1, ${YEAR}. Your department's start date is probably different.${escapeHtml(kellyNote)} The Shift Bellbook app lines it up with your real dates in a few taps.</p>
 ${storeButtons()}</div>
-${calendarsFor(rotation, `${info.name} rotation`, `Template calendar: platoon A starts January 1, ${YEAR}. Made with Rotawise.`)}`,
+${calendarsFor(rotation, `${info.name} rotation`, `Template calendar: platoon A starts January 1, ${YEAR}. Made with Shift Bellbook.`)}`,
   });
 }
 
@@ -358,7 +374,7 @@ ${
 }
 ${legend(d.rotation.platoonCount)}
 ${storeButtons()}</div>
-${calendarsFor(d.rotation, d.name, d.verified ? `${d.name}, ${d.presetName}. Made with Rotawise.` : `UNVERIFIED EXAMPLE, not an official ${d.name} schedule. Made with Rotawise.`)}`,
+${calendarsFor(d.rotation, d.name, d.verified ? `${d.name}, ${d.presetName}. Made with Shift Bellbook.` : `UNVERIFIED EXAMPLE, not an official ${d.name} schedule. Made with Shift Bellbook.`)}`,
   });
 }
 
@@ -375,15 +391,15 @@ const departmentCards = departments
   .join('');
 page({
   path: 'index.html',
-  title: 'Rotawise: Shift Calendar for Firefighters, EMS and Police',
+  title: 'Shift Bellbook | Fire, EMS and Police Shift Calendar',
   description: 'Shift calendar app for firefighters, EMS and police: 24/48, 48/96, Kelly, Pitman, DuPont and custom rotations, with home screen widgets. Free with optional Pro.',
   jsonLd: [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Rotawise', url: SITE },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shift Bellbook', url: SITE },
     {
       '@context': 'https://schema.org',
       '@type': 'MobileApplication',
-      name: 'Rotawise',
-      alternateName: 'Shift Calendar: Rotawise',
+      name: 'Shift Bellbook',
+      alternateName: 'Shift Calendar: Shift Bellbook',
       description: 'Shift calendar for firefighters, EMS, police and rotating shift workers, with home screen widgets. Works offline with no account.',
       operatingSystem: 'iOS',
       applicationCategory: 'UtilitiesApplication',
@@ -392,19 +408,25 @@ page({
     },
   ],
   body: `<div class="hero">
-<span class="promise">Free calendar. Optional Pro upgrade.</span>
-<h1>Your rotation, on your home screen.</h1>
-<p class="lead">Rotawise is the shift calendar for firefighters, EMS, police and anyone on a rotating schedule. Set up your rotation in under a minute and see at a glance whether you're on or off today. Fully offline. No account.</p>
+<span class="promise">Fire • EMS • Police</span>
+<svg class="watch" viewBox="0 0 300 300" aria-hidden="true" fill="none">
+<circle cx="150" cy="150" r="144" fill="#16283b"/><circle cx="150" cy="150" r="131" stroke="#ff995d" stroke-width="5" stroke-dasharray="202 4"/>
+<path transform="rotate(0 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(6 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(12 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(18 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(24 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(30 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(36 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(42 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(48 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(54 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(60 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(66 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(72 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(78 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(84 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(90 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(96 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(102 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(108 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(114 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(120 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(126 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(132 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(138 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(144 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(150 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(156 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(162 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(168 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(174 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(180 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(186 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(192 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(198 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(204 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(210 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(216 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(222 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(228 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(234 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(240 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(246 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(252 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(258 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(264 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(270 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(276 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(282 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(288 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(294 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(300 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(306 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(312 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(318 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(324 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(330 150 150)" d="M150 30V46" stroke="#fff4dd" stroke-width="3"/><path transform="rotate(336 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(342 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(348 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/><path transform="rotate(354 150 150)" d="M150 30V35" stroke="#fff4dd" stroke-width="1"/>
+<g font-family="Consolas,monospace" font-weight="bold" font-size="19" fill="#fff4dd" text-anchor="middle"><text x="150" y="68">24</text><text x="241" y="156">06</text><text x="150" y="245">12</text><text x="59" y="156">18</text></g>
+<path d="M150 150L80 101" stroke="#fff4dd" stroke-width="9" stroke-linecap="round"/><path d="M125 179L219 61" stroke="#f37640" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="150" r="12" fill="#f37640"/><circle cx="150" cy="150" r="5" fill="#16283b"/>
+</svg>
+<h1>Who’s on duty<br>next Saturday?</h1>
+<p class="lead">Pick your shift pattern and a starting date. Check next weekend, print a platoon calendar or plan a trade. The iPhone app keeps your schedule on your phone.</p>
 ${storeButtons(true)}
 </div>
 ${preview()}
-<section><h2>Included for free</h2><div class="grid">
+<section><h2>Inside the free calendar</h2><div class="grid">
 <div class="card"><h3>Every common rotation</h3><p>24/48, 48/96, 24/72, Kelly, Pitman, DuPont, 2 2 3, 4 on 4 off, 3 twelves, or build your own pattern.</p></div>
 <div class="card"><h3>A B C and D platoons</h3><p>High contrast colors that work for color blind eyes, always with a letter. Show your platoon or all of them.</p></div>
-<div class="card"><h3>24 hour tours done right</h3><p>A tour is one shift across two dates, not two day shifts.</p></div>
+<div class="card"><h3>Overnight tours</h3><p>A tour is one shift across two dates, not two day shifts.</p></div>
 <div class="card"><h3>Home screen widgets</h3><p>See your next shift or the next seven days from your home screen.</p></div>
 <div class="card"><h3>Month and year views</h3><p>Big, readable at a glance, with dark mode.</p></div>
-<div class="card"><h3>Private by design</h3><p>No account, no ads, no analytics, no tracking. Your schedule never leaves your phone.</p></div>
+<div class="card"><h3>On your device</h3><p>No account, no ads, no analytics, no tracking. Your schedule never leaves your phone.</p></div>
 </div></section>
 <section><h2>What you get with Pro</h2>
 <table class="compare"><tr><th>Pro feature</th><th>What it does</th></tr>
@@ -427,31 +449,31 @@ ${preview()}
 // Privacy and support.
 page({
   path: 'privacy.html',
-  title: 'Rotawise Privacy Policy',
+  title: 'Shift Bellbook Privacy Policy',
   description: 'Your schedule never leaves your phone. No account, no ads, no analytics, no tracking.',
   body: `<div class="hero"><h1>Privacy Policy</h1><p class="lead">Short version: your schedule never leaves your phone. To check whether Pro is unlocked, the app asks RevenueCat each time it opens, sending an anonymous app ID and basic device and app version details. If you buy Pro, the purchase receipt goes there too.</p></div>
 <div class="card">
 <h3>What stays on your phone</h3><p>Your rotation, platoon, trades, overtime, pay settings and leave are stored only in a database on your device. They are never sent to us or anyone else. Deleting the app deletes them.</p>
-<h3 style="margin-top:16px">No account, ads, analytics or tracking</h3><p>Rotawise has no sign in, shows no ads, contains no analytics and does not track you across apps or websites.</p>
-<h3 style="margin-top:16px">Purchases</h3><p>Rotawise Pro is a one time in app purchase handled by Apple (App Store) or Google (Google Play). The app uses RevenueCat to confirm and restore the purchase. Each time the app opens, it checks with RevenueCat whether Pro is unlocked. That check sends an anonymous app user ID plus basic device and app version details, such as the operating system and app version, whether or not you buy. If you buy Pro, RevenueCat also receives the store's purchase receipt. None of this includes your schedule, and it is not linked to your name or email. See RevenueCat's privacy policy at revenuecat.com.</p>
+<h3 style="margin-top:16px">No account, ads, analytics or tracking</h3><p>Shift Bellbook has no sign in, shows no ads, contains no analytics and does not track you across apps or websites.</p>
+<h3 style="margin-top:16px">Purchases</h3><p>Shift Bellbook Pro is a one time in app purchase handled by Apple (App Store) or Google (Google Play). The app uses RevenueCat to confirm and restore the purchase. Each time the app opens, it checks with RevenueCat whether Pro is unlocked. That check sends an anonymous app user ID plus basic device and app version details, such as the operating system and app version, whether or not you buy. If you buy Pro, RevenueCat also receives the store's purchase receipt. None of this includes your schedule, and it is not linked to your name or email. See RevenueCat's privacy policy at revenuecat.com.</p>
 <h3 style="margin-top:16px">Calendar</h3><p>Only if you use Share with a calendar, the app asks for calendar access and adds your shifts to the calendar you pick. It does not read your other events. Those shift events stay in your calendar if you delete the app. Erase all data in Settings removes them while calendar access is on, or you can delete them in your Calendar app.</p>
 <h3 style="margin-top:16px">Widgets</h3><p>Home screen widgets read a copy of your schedule that the app keeps on your device for them.</p>
-<h3 style="margin-top:16px">Children</h3><p>Rotawise is not directed at children and collects no personal information from anyone.</p>
+<h3 style="margin-top:16px">Children</h3><p>Shift Bellbook is not directed at children and collects no personal information from anyone.</p>
 <h3 style="margin-top:16px">Contact</h3><p>Questions: <a href="mailto:${escapeHtml(config.supportEmail)}">${escapeHtml(config.supportEmail)}</a>. Last updated November 15, 2026.</p>
 </div>`,
 });
 page({
   path: 'support.html',
-  title: 'Rotawise Support',
-  description: 'Help with Rotawise, the shift calendar for firefighters, EMS and police.',
-  body: `<div class="hero"><h1>Support</h1><p class="lead">Email <a href="mailto:${escapeHtml(config.supportEmail)}?subject=Rotawise">${escapeHtml(config.supportEmail)}</a>. A real person reads every message.</p></div>
+  title: 'Shift Bellbook Support',
+  description: 'Help with Shift Bellbook, the shift calendar for firefighters, EMS and police.',
+  body: `<div class="hero"><h1>Support</h1><p class="lead">Email <a href="mailto:${escapeHtml(config.supportEmail)}?subject=Shift Bellbook">${escapeHtml(config.supportEmail)}</a>. A real person reads every message.</p></div>
 <div class="grid">
 <div class="card"><h3>My calendar is one day off</h3><p>Settings, Schedule, then tap One day earlier or One day later until the two week preview matches.</p></div>
-<div class="card"><h3>How do I add the widget?</h3><p>iPhone: touch and hold the home screen, tap Edit, Add Widget, and search for Rotawise. Android: touch and hold the home screen, tap Widgets, and find Rotawise.</p></div>
+<div class="card"><h3>How do I add the widget?</h3><p>iPhone: touch and hold the home screen, tap Edit, Add Widget, and search for Shift Bellbook. Android: touch and hold the home screen, tap Widgets, and find Shift Bellbook.</p></div>
 <div class="card"><h3>Is Pro a subscription?</h3><p>No. Pro is a one time purchase. Pay once, keep it forever.</p></div>
-<div class="card"><h3>New phone?</h3><p>Install Rotawise, open Settings and tap Restore purchases while signed in to the same Apple or Google account.</p></div>
+<div class="card"><h3>New phone?</h3><p>Install Shift Bellbook, open Settings and tap Restore purchases while signed in to the same Apple or Google account.</p></div>
 <div class="card"><h3>Kelly days</h3><p>In your rotation settings, turn on Kelly days, set every Nth shift, and tap your next Kelly day.</p></div>
-<div class="card"><h3>Is this my official schedule?</h3><p>Rotawise calculates the rotation you set up. Always check your department's official schedule.</p></div>
+<div class="card"><h3>Is this my official schedule?</h3><p>Shift Bellbook calculates the rotation you set up. Always check your department's official schedule.</p></div>
 </div>`,
 });
 
@@ -461,3 +483,4 @@ writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 
 console.log(`Built ${pages.length} pages into site/dist (${departments.length} departments, ${departments.filter((d) => !d.verified).length} unverified).`);
+
