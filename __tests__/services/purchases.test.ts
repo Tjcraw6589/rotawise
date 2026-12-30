@@ -17,7 +17,7 @@ type RevenueCatMock = {
 
 const PRO = { entitlements: { active: { pro: { identifier: 'pro' } } } };
 const FREE = { entitlements: { active: {} } };
-const PACKAGE = { identifier: '$rc_lifetime', product: { identifier: 'rotawise_pro_lifetime', priceString: '$9.99', title: 'Rotawise Pro' } };
+const PACKAGE = { identifier: '$rc_lifetime', product: { identifier: 'rotawise_pro_lifetime', priceString: '$9.99', title: 'Shift Bellbook Pro' } };
 
 // The service requires RevenueCat lazily, after isolateModules has returned, so it always gets this shared mock.
 // eslint-disable-next-line @typescript-eslint/no-require-imports

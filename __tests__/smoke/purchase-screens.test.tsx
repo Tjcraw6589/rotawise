@@ -37,7 +37,7 @@ type Mocked = Omit<typeof purchases, 'purchasesSupported'> & {
   refreshPurchases: jest.Mock;
 };
 const store = purchases as unknown as Mocked;
-const OFFER = { priceString: '$9.99', productId: 'rotawise_pro_lifetime', title: 'Rotawise Pro' };
+const OFFER = { priceString: '$9.99', productId: 'rotawise_pro_lifetime', title: 'Shift Bellbook Pro' };
 const profile = { ...defaultProfile('2027-01-01'), rotation: rotationFromPreset('24-48', '2027-01-01', null), platoon: 'A' as const };
 
 /** Sets the store status before a screen is rendered. */

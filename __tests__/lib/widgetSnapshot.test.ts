@@ -76,7 +76,7 @@ describe('widget view (what the widgets show)', () => {
   });
 
   it('asks you to open the app when the snapshot has run out or is missing', () => {
-    expect(widgetView(null, '2027-01-01', 0)).toMatchObject({ ok: false, status: 'Open Rotawise' });
+    expect(widgetView(null, '2027-01-01', 0)).toMatchObject({ ok: false, status: 'Open Shift Bellbook' });
     expect(widgetView(s, '2029-01-01', 0).ok).toBe(false);
   });
 
@@ -168,7 +168,7 @@ describe('the Swift widget mirrors the TypeScript rules', () => {
   it('uses the same app group, key and strings', () => {
     expect(swift).toContain('group.com.tyjcraw.rotawise');
     expect(swift).toContain('forKey: "snapshot"');
-    for (const text of ['Next shift today at', 'Next shift tomorrow', 'Next shift in', 'No shifts scheduled', 'Open Rotawise', 'Open the app to refresh your rotation', ' until ', '"tomorrow"', '"today"']) {
+    for (const text of ['Next shift today at', 'Next shift tomorrow', 'Next shift in', 'No shifts scheduled', 'Open Shift Bellbook', 'Open the app to refresh your rotation', ' until ', '"tomorrow"', '"today"']) {
       expect(swift).toContain(text);
     }
     for (const color of ['#141C25', '#F2F5F8', '#A9B5C1', '#1E2832', '#FFFFFF', '#0E1621', '#4F5D6B', '#E9EDF1', '#5BD38A', '#0F7A3F']) {

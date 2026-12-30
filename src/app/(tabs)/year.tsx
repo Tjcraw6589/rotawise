@@ -49,7 +49,7 @@ export default function YearScreen() {
         weekStartsOn,
         title: showAll ? `${rotationName} ${year}, all platoons` : `${profile.platoon} platoon ${year}, ${rotationName}`,
         subtitle: profile.name !== 'Me' ? profile.name : undefined,
-        footer: 'Made with Rotawise. Check your department schedule for official dates.',
+        footer: 'Made with Shift Bellbook. Check your department schedule for official dates.',
       });
       setMessage(await shareYearPdf(html, year));
     } catch {

@@ -130,7 +130,7 @@ export default function SettingsScreen() {
         <Row title="Widgets" subtitle="How to add them, and their colors" onPress={() => router.push('/widgets')} last testID="settings-widgets" />
       </Card>
 
-      <SectionHeader title="Rotawise Pro" inset />
+      <SectionHeader title="Shift Bellbook Pro" inset />
       <Card padded={false}>
         <Row
           title={isPro ? 'Pro is unlocked' : 'Get Pro'}
@@ -177,7 +177,7 @@ export default function SettingsScreen() {
       <ConfirmSheet
         visible={sheet === 'erase'}
         title="Erase all data?"
-        message="Your rotations, trades, overtime and leave will be deleted from this phone, and shifts Rotawise added to your calendar are removed too. This cannot be undone. Pro stays unlocked."
+        message="Your rotations, trades, overtime and leave will be deleted from this phone, and shifts Shift Bellbook added to your calendar are removed too. This cannot be undone. Pro stays unlocked."
         confirmLabel="Erase everything"
         destructive
         onConfirm={() => {

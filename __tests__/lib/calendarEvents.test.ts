@@ -102,7 +102,7 @@ describe('calendar export on the phone', () => {
     Calendar.getEventsAsync!.mockResolvedValueOnce([
       { id: 'old1', notes: 'Added by Rotawise. Exporting again replaces these events.' },
       { id: 'mine', notes: 'Dentist' },
-      { id: 'old2', notes: 'Added by Rotawise. Exporting again replaces these events.' },
+      { id: 'old2', notes: 'Added by Shift Bellbook. Exporting again replaces these events.' },
     ]);
     const r = await exportShiftsToCalendar({ profile, overrides: [], monthsAhead: 1, previousCalendarId: null, previousEventIds: ['saved'] });
     expect(r.ok).toBe(true);
@@ -111,7 +111,7 @@ describe('calendar export on the phone', () => {
     expect(Calendar.deleteEventAsync!.mock.calls.map((c) => c[0])).toEqual(['saved', 'old1', 'old2']);
     expect(Calendar.createEventAsync).toHaveBeenCalled();
     // The note it matches on is the one every exported event carries.
-    expect(shiftEvents(profile, [], '2027-03-01', '2027-03-02', 'UTC')[0]!.notes.startsWith('Added by Rotawise')).toBe(true);
+    expect(shiftEvents(profile, [], '2027-03-01', '2027-03-02', 'UTC')[0]!.notes.startsWith('Added by Shift Bellbook')).toBe(true);
   });
 
   it('never reads events in a calendar the user picked that is not the Rotawise one', async () => {

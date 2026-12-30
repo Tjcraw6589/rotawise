@@ -45,7 +45,7 @@ export async function refreshPurchases(): Promise<StoreStatus> {
 
 export async function fetchProOffer(): Promise<ProOffer | null> {
   const preview = storePreview();
-  return preview ? { priceString: preview.priceString, productId: 'rotawise_pro_lifetime', title: 'Rotawise Pro' } : null;
+  return preview ? { priceString: preview.priceString, productId: 'rotawise_pro_lifetime', title: 'Shift Bellbook Pro' } : null;
 }
 
 export async function purchasePro(): Promise<PurchaseOutcome> {

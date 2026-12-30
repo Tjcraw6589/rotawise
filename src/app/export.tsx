@@ -65,7 +65,7 @@ export default function ExportScreen() {
     <Screen scroll testID="export-screen">
       <Header title="Share with a calendar" dismiss="back" />
       <AppText variant="body" tone="muted">
-        Rotawise adds your working shifts to a calendar on this phone. Share that calendar with a partner and they see your rotation in their own calendar app.
+        Shift Bellbook adds your working shifts to a calendar on this phone. Share that calendar with a partner and they see your rotation in their own calendar app.
       </AppText>
       {!calendarExportSupported ? (
         <Notice tone="info" message="Calendar export works in the iPhone and Android apps." testID="export-unsupported" />
@@ -73,7 +73,7 @@ export default function ExportScreen() {
 
       <SectionHeader title="Settings" />
       <Card padded={false}>
-        <Row title="Calendar" value={chosen ? chosen.title : 'New "Rotawise shifts"'} onPress={() => setPicker(true)} testID="export-calendar" last />
+        <Row title="Calendar" value={chosen ? chosen.title : 'New "Shift Bellbook shifts"'} onPress={() => setPicker(true)} testID="export-calendar" last />
       </Card>
       <Stepper
         label="Months ahead"
@@ -96,7 +96,7 @@ export default function ExportScreen() {
       <AppText variant="body" tone="muted">
         {Platform.OS === 'android'
           ? 'Pick your Google calendar above, then on calendar.google.com open that calendar\'s settings and choose "Share with specific people".'
-          : 'On iPhone, open the Calendar app, tap Calendars, tap the info button next to "Rotawise shifts" (or the calendar you picked) and tap Add Person. It needs to be an iCloud calendar.'}
+          : 'On iPhone, open the Calendar app, tap Calendars, tap the info button next to "Shift Bellbook shifts" (or the calendar you picked) and tap Add Person. It needs to be an iCloud calendar.'}
       </AppText>
 
       <OptionSheet<string>
@@ -104,7 +104,7 @@ export default function ExportScreen() {
         onClose={() => setPicker(false)}
         title="Calendar"
         value={state.calendarId ?? NEW_KEY}
-        options={[{ key: NEW_KEY, label: 'New "Rotawise shifts" calendar' }, ...calendars.map((c) => ({ key: c.id, label: c.title, sublabel: c.account }))]}
+        options={[{ key: NEW_KEY, label: 'New "Shift Bellbook shifts" calendar' }, ...calendars.map((c) => ({ key: c.id, label: c.title, sublabel: c.account }))]}
         onSelect={(k) => updateSettings({ calendarExport: { ...state, calendarId: k === NEW_KEY ? null : k } })}
         testID="export-picker"
       />

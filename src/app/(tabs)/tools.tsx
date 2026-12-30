@@ -31,7 +31,7 @@ export default function ToolsScreen() {
       <Header title="Tools" large />
       {!isPro ? (
         <Card style={{ marginBottom: spacing.lg, backgroundColor: colors.proSoft, borderColor: colors.proSoft }} testID="tools-pro-card">
-          <AppText variant="h3">Rotawise Pro</AppText>
+          <AppText variant="h3">Shift Bellbook Pro</AppText>
           <AppText variant="body" tone="muted" style={{ marginTop: spacing.xs }}>
             Everything below for one payment. Pay once, yours forever. Never a subscription.
           </AppText>

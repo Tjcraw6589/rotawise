@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Rotawise",
+    "name": "Shift Bellbook",
     "slug": "rotawise",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,8 +16,8 @@
       "appleTeamId": "JA885J7PGW",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCalendarsFullAccessUsageDescription": "Rotawise adds your shifts to a calendar you choose so a partner can see them through a shared calendar. Nothing is read back or sent anywhere.",
-        "NSCalendarsWriteOnlyAccessUsageDescription": "Rotawise adds your shifts to a calendar you choose so a partner can see them through a shared calendar."
+        "NSCalendarsFullAccessUsageDescription": "Shift Bellbook adds your shifts to a calendar you choose so a partner can see them through a shared calendar. Nothing is read back or sent anywhere.",
+        "NSCalendarsWriteOnlyAccessUsageDescription": "Shift Bellbook adds your shifts to a calendar you choose so a partner can see them through a shared calendar."
       },
       "entitlements": {
         "com.apple.security.application-groups": [
@@ -109,7 +109,7 @@
       [
         "expo-calendar",
         {
-          "calendarPermission": "Rotawise adds your shifts to a calendar you choose so a partner can see them through a shared calendar."
+          "calendarPermission": "Shift Bellbook adds your shifts to a calendar you choose so a partner can see them through a shared calendar."
         }
       ],
       "@bacons/apple-targets",
@@ -120,7 +120,7 @@
           "widgets": [
             {
               "name": "Today",
-              "label": "Rotawise Today",
+              "label": "Shift Bellbook Today",
               "description": "Are you on or off today, and when is your next shift",
               "minWidth": "110dp",
               "minHeight": "110dp",
@@ -132,7 +132,7 @@
             },
             {
               "name": "Week",
-              "label": "Rotawise Next 7 Days",
+              "label": "Shift Bellbook Next 7 Days",
               "description": "Your next seven days at a glance",
               "minWidth": "250dp",
               "minHeight": "110dp",

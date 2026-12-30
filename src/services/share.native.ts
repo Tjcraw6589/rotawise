@@ -9,7 +9,7 @@ export const shareSupported = true;
 export async function shareYearPdf(html: string, year: number): Promise<string> {
   const { uri } = await Print.printToFileAsync({ html, width: 842, height: 595 });
   if (await Sharing.isAvailableAsync()) {
-    await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: `Rotawise ${year}`, UTI: 'com.adobe.pdf' });
+    await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: `Shift Bellbook ${year}`, UTI: 'com.adobe.pdf' });
     return 'Shared';
   }
   return 'Saved';
@@ -19,7 +19,7 @@ export async function shareYearPdf(html: string, year: number): Promise<string> 
 export async function shareViewImage(ref: RefObject<unknown>, year: number): Promise<string> {
   const uri = await captureRef(ref as Parameters<typeof captureRef>[0], { format: 'png', quality: 1, result: 'tmpfile' });
   if (await Sharing.isAvailableAsync()) {
-    await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: `Rotawise ${year}`, UTI: 'public.png' });
+    await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: `Shift Bellbook ${year}`, UTI: 'public.png' });
     return 'Shared';
   }
   return 'Saved';

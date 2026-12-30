@@ -1,4 +1,4 @@
-# Rotawise store listing
+# Shift Bellbook store listing
 
 Copy and paste these into App Store Connect and Google Play Console. No hyphens anywhere,
 as asked. Character limits were checked with `node scripts/check-listing.mjs`.
@@ -7,9 +7,9 @@ as asked. Character limits were checked with `node scripts/check-listing.mjs`.
 
 | Field | Text | Limit |
 |---|---|---|
-| App Store name | Shift Calendar: Rotawise | 30 |
+| App Store name | Shift Bellbook: Shift Calendar | 30 |
 | App Store subtitle | Fire, EMS & Police Rotations | 30 |
-| Google Play title | Shift Calendar: Rotawise | 30 |
+| Google Play title | Shift Bellbook: Shift Calendar | 30 |
 | Google Play short description | Fire, EMS and police shift calendar with widgets. Pay once, no subscription. | 80 |
 | App Store promotional text | Your rotation, on your home screen. 24/48, 48/96, Kelly, Pitman, DuPont and custom patterns with A B C D platoons. Pay once. Never a subscription. | 170 |
 
@@ -26,7 +26,7 @@ Apple does not allow other platforms to be named here, so the two stores get sli
 ```
 Your rotation, on your home screen. Pay once. Never a subscription.
 
-Rotawise is the shift calendar for firefighters, EMS, police, dispatchers, nurses and anyone on a rotating schedule. Set up your rotation in under a minute and see at a glance whether you're on or off today, and when your next shift starts.
+Shift Bellbook is the shift calendar for firefighters, EMS, police, dispatchers, nurses and anyone on a rotating schedule. Set up your rotation in under a minute and see at a glance whether you're on or off today, and when your next shift starts.
 
 FREE, AND GENUINELY USEFUL
 • Every common rotation: 24/48, 48/96, 24/72, Kelly schedule, Pitman, DuPont, 2 2 3, 4 on 4 off and 3 twelves
@@ -48,12 +48,12 @@ PRO: ONE PAYMENT, YOURS FOREVER
 • Print the year as a PDF or share it as an image
 • Color themes and widget colors
 
-Rotawise Pro is a one time purchase. It is not a subscription and never renews. Restore it on any iPhone or iPad signed in to the same Apple Account.
+Shift Bellbook Pro is a one time purchase. It is not a subscription and never renews. Restore it on any iPhone or iPad signed in to the same Apple Account.
 
 PRIVATE BY DESIGN
 No account. No ads. No analytics. No tracking. Your schedule stays on your phone.
 
-Rotawise calculates the rotation you set up. Always check your department's official schedule.
+Shift Bellbook calculates the rotation you set up. Always check your department's official schedule.
 ```
 
 ## Description (Google Play)
@@ -61,7 +61,7 @@ Rotawise calculates the rotation you set up. Always check your department's offi
 ```
 Your rotation, on your home screen. Pay once. Never a subscription.
 
-Rotawise is the shift calendar for firefighters, EMS, police, dispatchers, nurses and anyone on a rotating schedule. Set up your rotation in under a minute and see at a glance whether you're on or off today, and when your next shift starts.
+Shift Bellbook is the shift calendar for firefighters, EMS, police, dispatchers, nurses and anyone on a rotating schedule. Set up your rotation in under a minute and see at a glance whether you're on or off today, and when your next shift starts.
 
 FREE, AND GENUINELY USEFUL
 • Every common rotation: 24/48, 48/96, 24/72, Kelly schedule, Pitman, DuPont, 2 2 3, 4 on 4 off and 3 twelves
@@ -83,12 +83,12 @@ PRO: ONE PAYMENT, YOURS FOREVER
 • Print the year as a PDF or share it as an image
 • Color themes and widget colors
 
-Rotawise Pro is a one time purchase. It is not a subscription and never renews. Restore it on any Android phone or tablet signed in to the same Google account.
+Shift Bellbook Pro is a one time purchase. It is not a subscription and never renews. Restore it on any Android phone or tablet signed in to the same Google account.
 
 PRIVATE BY DESIGN
 No account. No ads. No analytics. No tracking. Your schedule stays on your phone.
 
-Rotawise calculates the rotation you set up. Always check your department's official schedule.
+Shift Bellbook calculates the rotation you set up. Always check your department's official schedule.
 ```
 
 ## In app purchase
@@ -97,7 +97,7 @@ Rotawise calculates the rotation you set up. Always check your department's offi
 |---|---|
 | Type | Non consumable |
 | Product ID | rotawise_pro_lifetime (same on both stores) |
-| Reference name / display name | Rotawise Pro |
+| Reference name / display name | Shift Bellbook Pro |
 | Price | $4.99 (Apple tier 5, Google 4.99 USD) |
 | Description | Pay once. Every Pro tool, forever. Not a subscription. |
 | RevenueCat entitlement | pro |

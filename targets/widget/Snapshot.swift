@@ -179,7 +179,7 @@ func makeViewModel(_ snapshot: WidgetSnapshot?, at date: Date) -> WidgetViewMode
           let last = snap.days.last,
           let lastNum = Civil.dayNumber(last.d),
           lastNum >= today else {
-        return WidgetViewModel(ok: false, on: false, status: "Open Rotawise", detail: "Open the app to refresh your rotation", dateLabel: dateLabel, platoon: "", fill: "#555555", text: "#FFFFFF", week: [])
+        return WidgetViewModel(ok: false, on: false, status: "Open Shift Bellbook", detail: "Open the app to refresh your rotation", dateLabel: dateLabel, platoon: "", fill: "#555555", text: "#FFFFFF", week: [])
     }
     let nowAbs = today * minutesPerDay + now.minutes
     var current: SnapshotShift? = nil

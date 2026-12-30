@@ -60,13 +60,13 @@ export default function WidgetsScreen() {
         {Platform.OS === 'android' ? (
           <View>
             <AppText variant="body">1. Touch and hold an empty spot on your home screen.</AppText>
-            <AppText variant="body">2. Tap Widgets and find Rotawise.</AppText>
-            <AppText variant="body">3. Drag Rotawise Today or Rotawise Next 7 Days onto the screen.</AppText>
+            <AppText variant="body">2. Tap Widgets and find Shift Bellbook.</AppText>
+            <AppText variant="body">3. Drag Shift Bellbook Today or Shift Bellbook Next 7 Days onto the screen.</AppText>
           </View>
         ) : (
           <View>
             <AppText variant="body">1. Touch and hold an empty spot on your home screen until the apps jiggle.</AppText>
-            <AppText variant="body">2. Tap Edit, then Add Widget, and search for Rotawise.</AppText>
+            <AppText variant="body">2. Tap Edit, then Add Widget, and search for Shift Bellbook.</AppText>
             <AppText variant="body">3. Pick Today (small) or Next 7 days (medium) and tap Add Widget.</AppText>
           </View>
         )}

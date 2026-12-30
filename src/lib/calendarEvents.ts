@@ -42,7 +42,7 @@ export function shiftEvents(profile: Profile, overrides: readonly Override[], fr
         title: `${who}${s.platoon} platoon: ${what}`,
         start,
         end,
-        notes: 'Added by Rotawise. Exporting again replaces these events.',
+        notes: 'Added by Shift Bellbook. Exporting again replaces these events.',
       };
     });
 }

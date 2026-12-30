@@ -51,7 +51,7 @@ function expectNoHyphens(where: string): void {
 
 const proProfile = { ...defaultProfile('2027-01-01'), rotation: rotationFromPreset('24-48', '2027-01-01', null), platoon: 'A' as const };
 
-describe('Rotawise app flow (router)', () => {
+describe('Shift Bellbook app flow (router)', () => {
   test('onboarding sets up a rotation in a few taps and lands on Today', async () => {
     resetStore({ onboardingComplete: false });
     await renderRouter('./src/app', { initialUrl: '/' });
@@ -261,7 +261,7 @@ describe('Rotawise app flow (router)', () => {
     await screen.findByTestId('privacy-screen');
     const text = visibleText().join(' ');
     // The Pro check runs on every launch, not only after a purchase.
-    expect(text).toContain('Each time Rotawise opens, it checks with RevenueCat whether Pro is unlocked');
+    expect(text).toContain('Each time Shift Bellbook opens, it checks with RevenueCat whether Pro is unlocked');
     expect(text).toContain('If you buy Pro');
     // Deleting the app does not reach into the calendar.
     expect(text).toContain('shifts already added to a calendar stay there until you delete them in your Calendar app');

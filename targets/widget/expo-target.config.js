@@ -2,7 +2,7 @@
 module.exports = (config) => ({
   type: 'widget',
   name: 'RotawiseWidget',
-  displayName: 'Rotawise',
+  displayName: 'Shift Bellbook',
   deploymentTarget: '17.0',
   frameworks: ['SwiftUI', 'WidgetKit'],
   entitlements: {

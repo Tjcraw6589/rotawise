@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -35,9 +35,12 @@ export default function Onboarding() {
       }
     >
       <View style={{ paddingTop: spacing.xl, paddingBottom: spacing.md }}>
-        <AppText variant="title">Rotawise</AppText>
+        <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+          <Image source={require('../../assets/icon.png')} style={{ width: 42, height: 42, borderRadius: 7 }} />
+          <AppText variant="title" style={{ flexShrink: 1 }}>Shift Bellbook</AppText>
+        </View>
         <AppText variant="h3" tone="muted" style={{ marginTop: spacing.xs }}>
-          Your rotation, on your home screen. Pay once. Never a subscription.
+          Pick your shift pattern and the first day of a cycle. You can change both later.
         </AppText>
         <AppText variant="caption" tone="muted" style={{ marginTop: spacing.sm }}>
           No account. Everything stays on this phone.

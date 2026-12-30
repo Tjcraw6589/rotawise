@@ -15,9 +15,11 @@ export interface ExportResult {
   eventIds: string[];
 }
 
-const CALENDAR_TITLE = 'Rotawise shifts';
+const CALENDAR_TITLE = 'Shift Bellbook shifts';
+// Recognize the existing app calendar when a user upgrades or reinstalls.
+const isAppCalendar = (title: string) => title === CALENDAR_TITLE || title === 'Rotawise shifts';
 /** Every exported event's notes start with this (see shiftEvents), so leftovers can be found again. */
-const EXPORT_NOTE_PREFIX = 'Added by Rotawise';
+const EXPORT_NOTE_PREFIX = 'Added by Shift Bellbook';
 
 function localMidnight(date: ISODate): Date {
   const d = parseISO(date);
@@ -35,15 +37,15 @@ async function deleteEvents(ids: readonly string[]): Promise<void> {
 }
 
 /**
- * Finds events Rotawise added to its own "Rotawise shifts" calendar, even when their IDs were lost
+ * Finds events Shift Bellbook added to its own "Shift Bellbook shifts" calendar, even when their IDs were lost
  * (after Erase all data or a reinstall). Only that calendar is read, and only events with our note.
  */
 async function findOurEvents(calendarId: string, from: Date, to: Date): Promise<string[]> {
   try {
     const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
-    if (!calendars.some((c) => c.id === calendarId && c.title === CALENDAR_TITLE)) return [];
+    if (!calendars.some((c) => c.id === calendarId && isAppCalendar(c.title))) return [];
     const events = await Calendar.getEventsAsync([calendarId], from, to);
-    return events.filter((e) => typeof e.notes === 'string' && e.notes.startsWith(EXPORT_NOTE_PREFIX)).map((e) => e.id);
+    return events.filter((e) => typeof e.notes === 'string' && (e.notes.startsWith(EXPORT_NOTE_PREFIX) || e.notes.startsWith('Added by Rotawise.'))).map((e) => e.id);
   } catch {
     return [];
   }
@@ -84,7 +86,7 @@ export async function listWritableCalendars(): Promise<CalendarChoice[] | null> 
 async function findOrCreateCalendar(existingId: string | null): Promise<string> {
   const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
   if (existingId && calendars.some((c) => c.id === existingId && c.allowsModifications)) return existingId;
-  const ours = calendars.find((c) => c.title === CALENDAR_TITLE && c.allowsModifications);
+  const ours = calendars.find((c) => isAppCalendar(c.title) && c.allowsModifications);
   if (ours) return ours.id;
   if (Platform.OS === 'ios') {
     const defaultCalendar = await Calendar.getDefaultCalendarAsync();
@@ -103,15 +105,15 @@ async function findOrCreateCalendar(existingId: string | null): Promise<string> 
     title: CALENDAR_TITLE,
     color: '#005A8C',
     entityType: Calendar.EntityTypes.EVENT,
-    source: { isLocalAccount: true, name: 'Rotawise', type: 'LOCAL' },
+    source: { isLocalAccount: true, name: 'Shift Bellbook', type: 'LOCAL' },
     name: CALENDAR_TITLE,
-    ownerAccount: 'Rotawise',
+    ownerAccount: 'Shift Bellbook',
     accessLevel: Calendar.CalendarAccessLevel.OWNER,
   });
 }
 
 /**
- * Adds the next N months of shifts to a "Rotawise shifts" calendar on the device,
+ * Adds the next N months of shifts to a "Shift Bellbook shifts" calendar on the device,
  * replacing the events from the previous export. Share that calendar (or the account it
  * lives in) with a partner to let them see your rotation.
  */
@@ -124,7 +126,7 @@ export async function exportShiftsToCalendar(args: {
 }): Promise<ExportResult> {
   const permission = await Calendar.requestCalendarPermissionsAsync();
   if (!permission.granted) {
-    return { ok: false, message: 'Calendar access is off. Turn it on for Rotawise in Settings to export shifts.', calendarId: args.previousCalendarId, eventIds: args.previousEventIds };
+    return { ok: false, message: 'Calendar access is off. Turn it on for Shift Bellbook in Settings to export shifts.', calendarId: args.previousCalendarId, eventIds: args.previousEventIds };
   }
   const calendarId = await findOrCreateCalendar(args.previousCalendarId);
   await deleteEvents(args.previousEventIds);
@@ -145,5 +147,5 @@ export async function exportShiftsToCalendar(args: {
     const id = await Calendar.createEventAsync(calendarId, { title: e.title, startDate: e.start, endDate: e.end, notes: e.notes, timeZone });
     eventIds.push(id);
   }
-  return { ok: true, message: `Added ${events.length} shifts to the "${CALENDAR_TITLE}" calendar.`, calendarId, eventIds };
+  return { ok: true, message: `Added ${events.length} shifts to your calendar.`, calendarId, eventIds };
 }

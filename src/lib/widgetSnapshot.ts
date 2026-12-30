@@ -182,7 +182,7 @@ export function widgetView(snapshot: WidgetSnapshot | null, date: string, minute
   const dateLabel = shortDateLabel(date);
   const todayNum = dayNumber(date);
   if (!snapshot || snapshot.days.length === 0 || snapshot.days[snapshot.days.length - 1]!.d < date) {
-    return { ok: false, on: false, status: 'Open Rotawise', detail: 'Open the app to refresh your rotation', dateLabel, platoon: '', fill: '#555555', text: '#FFFFFF', week: [] };
+    return { ok: false, on: false, status: 'Open Shift Bellbook', detail: 'Open the app to refresh your rotation', dateLabel, platoon: '', fill: '#555555', text: '#FFFFFF', week: [] };
   }
   const now = todayNum * MINUTES_PER_DAY + minutes;
   let current: SnapshotShift | null = null;
